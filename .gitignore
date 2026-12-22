@@ -120,3 +120,4 @@ docs/source/tutorials/gal394242.h5
 /*.h5
 _skbuild/
 docs/source/_build/
+docs/source/_dynamic/*
