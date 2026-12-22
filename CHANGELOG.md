@@ -3,7 +3,11 @@
 
 <!-- BODY -->
 
-## Version 1.0 (unreleased)
+## Version 1.0rc1 (2026-12-22)
+
+First release candidate of 1.0. Please report any problem in the
+[issue tracker](https://github.com/vcristiani/galaxy-chop/issues): the final
+1.0 will follow once the candidate is validated.
 
 - Every implemented method is a-priori stable; for future changes, a deprecation strategy will be implemented.
 
@@ -105,6 +109,11 @@
 - Fixed `ParticleSet.total_mass()`, which returned the mass in squared solar
   masses, and saving a `DecomposedGalaxy` to HDF5.
 
+- Fixed `Galaxy.stellar_dynamics()` failing with `ValueError: setting an array
+  element with a sequence` on galaxies with few particles, when an energy bin
+  held a single one (recent NumPy versions no longer convert a length-1 array
+  to a scalar implicitly).
+
 - Fixed the sign of the potential computed with the `grispy` backend: it
   was positive, now it is negative like the `numpy` and `numba` ones.
 
@@ -158,6 +167,13 @@
   over the concept of Gas, DM and Stars independently but with the same code.
 
 - The quality has been tightened.
+
+- Installation: the README and the documentation explain that `h5py` may have
+  to be compiled from source on the newest Python versions (it needs a C
+  compiler, the HDF5 development files and the Python headers).
+
+- The repository now has an `AGENTS.md` (and a `CLAUDE.md` that imports it)
+  describing the code layout, commands and conventions for coding agents.
 
 
 ## Version 0.2
