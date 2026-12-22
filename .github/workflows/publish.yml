@@ -3,10 +3,10 @@
 # ==============================================================
 
 # Builds the sdist and the (pure python) wheel and uploads them to PyPI
-# when a GitHub release is published. It uses PyPI "trusted publishing": no
-# token is stored in GitHub. In pypi.org (galaxychop project -> Publishing) a
-# trusted publisher must be configured with the repository
-# vcristiani/galaxy-chop, the workflow publish.yml and the environment pypi.
+# when a GitHub release is published. It authenticates with the PYPI_USERNAME
+# and PYPI_PASSWORD repository secrets: PyPI only accepts API tokens, so
+# PYPI_USERNAME must be __token__ and PYPI_PASSWORD an API token (pypi-...)
+# of the galaxychop project.
 
 name: PyPI publish
 
@@ -41,9 +41,6 @@ jobs:
   pypi-upload:
     needs: build
     runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      id-token: write  # the OIDC token that PyPI exchanges for an upload
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -51,3 +48,6 @@ jobs:
           path: dist
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          user: ${{ secrets.PYPI_USERNAME }}
+          password: ${{ secrets.PYPI_PASSWORD }}
