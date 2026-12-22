@@ -23,12 +23,23 @@ Dynamical decomposition is a fundamental tool to separate each galaxy component 
 
 ## 🧩 Dynamic decomposition methods implemented
 
-- **JHistogram:** Implementation of the dynamic decomposition model of galaxies described by [Abadi et al. (2003)](https://ui.adsabs.harvard.edu/abs/2003ApJ...597...21Aabstract).
-- **JThreshold:** Implementation of the dynamic decomposition model of galaxies used in [Tissera et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012MNRAS.420..255T/abstract), [Vogelsberger et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014MNRAS.444.1518V/abstract), [Marinacci et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014MNRAS.437.1750M/abstract), [Park et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019ApJ...883...25P/abstract), etc.
-- **KMeans:** Implementation of [Scikit-Learn](https://scikit-learn.org/stable/about.html#citing-scikit-learn) K-means as a model for dynamical decomposition of galaxies.
-- **GaussianMixture:** Implementation of the dynamic decomposition model of galaxies described by [Obreja et al. (2018)](https://ui.adsabs.harvard.edu/abs/2018MNRAS.477.4915O/abstract).
-- **AutoGaussianMixture:** Implementation of the dynamic decomposition model of galaxies described by [Du et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019ApJ...884..129D/abstract).
-- **JEHistogram:** Implementation of the dynamic decomposition model of galaxies described by [Cristiani et al. (2024)](https://ui.adsabs.harvard.edu/abs/2024A%26A...692A..63C/abstract).
+Every method works with the *features* of each star in phase space, which `Galaxy.stellar_dynamics()` computes from the positions, velocities and potential:
+
+- `normalized_star_energy`: the specific energy, normalized to the range -1 (the most bound star) to 0.
+- `eps` (ε = Jz / Jcirc): the circularity, the angular momentum around the z axis over that of a circular orbit of the same energy. It is close to 1 for disk stars, around 0 for spheroidal components (bulge, stellar halo) and negative for counter-rotating ones.
+- `eps_r`: the projected circularity, built with the angular momentum that is not along z.
+
+The methods differ in the features they use and in how they split the stars:
+
+- **JHistogram:** Implementation of the dynamic decomposition model of galaxies described by [Abadi et al. (2003)](https://ui.adsabs.harvard.edu/abs/2003ApJ...597...21Aabstract). Features: `eps`.
+- **JThreshold:** Implementation of the dynamic decomposition model of galaxies used in [Tissera et al. (2012)](https://ui.adsabs.harvard.edu/abs/2012MNRAS.420..255T/abstract), [Vogelsberger et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014MNRAS.444.1518V/abstract), [Marinacci et al. (2014)](https://ui.adsabs.harvard.edu/abs/2014MNRAS.437.1750M/abstract), [Park et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019ApJ...883...25P/abstract), etc. Features: `eps`.
+- **KMeans:** Implementation of [Scikit-Learn](https://scikit-learn.org/stable/about.html#citing-scikit-learn) K-means as a model for dynamical decomposition of galaxies. Features: `normalized_star_energy`, `eps`, `eps_r`.
+- **GaussianMixture:** Implementation of the dynamic decomposition model of galaxies described by [Obreja et al. (2018)](https://ui.adsabs.harvard.edu/abs/2018MNRAS.477.4915O/abstract). Features: `normalized_star_energy`, `eps`, `eps_r`.
+- **AutoGaussianMixture:** Implementation of the dynamic decomposition model of galaxies described by [Du et al. (2019)](https://ui.adsabs.harvard.edu/abs/2019ApJ...884..129D/abstract), with an automatic choice of the number of gaussians. Features: `normalized_star_energy`, `eps`, `eps_r`.
+- **JEHistogram:** Implementation of the dynamic decomposition model of galaxies described by [Cristiani et al. (2024)](https://ui.adsabs.harvard.edu/abs/2024A%26A...692A..63C/abstract). Features: `normalized_star_energy`, `eps`.
+- **TemplateTransfer:** Uses any scikit-learn classifier, trained with galaxies that are already decomposed (by any of the methods above), to decompose new ones. Features: `normalized_star_energy`, `eps`, `eps_r` by default.
+
+All of them return a `DecomposedGalaxy`, where every particle has its component. The mixture models, and the classifiers with `predict_proba()`, also give the membership probability of each star.
 
 **And many more.**
 
