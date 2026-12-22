@@ -8,6 +8,20 @@ You can also `install Galaxychop from PyPI`_ using pip:
 
    $ pip install galaxychop
 
+.. note::
+
+   On very recent Python versions ``h5py`` may not yet publish pre-built
+   wheels. In that case ``pip`` downloads its source and compiles it, which
+   requires a C compiler and the HDF5 development files. If the installation
+   fails while building ``h5py``, install them first (for example
+   ``sudo apt install build-essential libhdf5-dev`` on Debian/Ubuntu, or
+   ``brew install hdf5`` on macOS) and run ``pip install galaxychop`` again.
+   You can also build it yourself beforehand with:
+
+   .. code:: bash
+
+      $ pip install --no-binary h5py h5py
+
 Finally, you can also install the latest development version of
 Galaxychop `directly from GitHub`_:
 

@@ -163,8 +163,8 @@ def _stellar_dynamics(galaxy, bin0, bin1, reassign):
         # specific energy bins.
         if len(s) != 0:
             if len(s) == 1:
-                x[i] = E[mask][s]
-                y[i] = np.abs(Jz[mask][s])
+                x[i] = E[mask][s[0]]
+                y[i] = np.abs(Jz[mask][s[0]])
             else:
                 if (
                     1.0 - (np.abs(Jz[mask][s][-2]) / np.abs(Jz[mask][s][-1]))

@@ -14,6 +14,8 @@
 # IMPORTS
 # =============================================================================
 
+import warnings
+
 import astropy.units as u
 
 from galaxychop.core import NoGravitationalPotentialError, mkgalaxy, sdynamics
@@ -148,3 +150,31 @@ def test_GalaxyStellarDynamics_repr(read_hdf5_galaxy):
         "normalized_star_Jz=37393, eps=37393, eps_r=37393, x=39, y=39>"
     )
     assert result == expected
+
+
+def test_stellar_dynamics_bin_with_single_particle(read_hdf5_galaxy):
+    """A small galaxy leaves energy bins with exactly one particle.
+
+    Those bins must be stored as scalars in ``x`` and ``y`` without relying
+    on the implicit array -> scalar conversion (deprecated in NumPy 1.25 and
+    an error in recent NumPy versions).
+
+    """
+    gal = read_hdf5_galaxy("gal394242.h5")
+    gal_dict = gal.disassemble()
+
+    random = np.random.default_rng(seed=0)
+    for suffix in ("s", "dm", "g"):
+        idx = random.choice(len(gal_dict[f"m_{suffix}"]), 100, replace=False)
+        for attr in ("m", "x", "y", "z", "vx", "vy", "vz", "potential"):
+            gal_dict[f"{attr}_{suffix}"] = gal_dict[f"{attr}_{suffix}"][idx]
+    small_gal = mkgalaxy(**gal_dict)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        result = sdynamics.stellar_dynamics(small_gal)
+
+    assert result.x.ndim == result.y.ndim == 1
+    assert len(result.x) == len(result.y)
+    assert np.isfinite(result.x).all()
+    assert np.isfinite(result.y).all()
