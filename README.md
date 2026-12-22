@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://pypi.org/project/galaxychop/)
 [![https://github.com/leliel12/diseno_sci_sfw](https://img.shields.io/badge/DiSoftCompCi-FAMAF-ffda00)](https://github.com/leliel12/diseno_sci_sfw)
 
-**GalaxyChop** is a Python package that tackles the dynamical decomposition problem by using clustering techniques in phase space for stellar galactic components.
+**GalaxyChop** is a Python package for the dynamical decomposition of galaxies, which uses clustering techniques to identify their stellar components by grouping star particles according to their normalized binding energy and/or circularity parameters.
 
 It runs in numerical N-body simulations populated with semi-analytical models and full hydrodynamical simulations, such as [Illustris TNG](https://www.tng-project.org/) and [EAGLE](http://icc.dur.ac.uk/Eagle/).
 
