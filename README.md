@@ -63,6 +63,16 @@ $ cd galaxy-chop
 $ pip install -r requirements_dev.txt
 ```
 
+## 🤖 Working with AI agents
+
+The repository ships an
+[`AGENTS.md`](https://github.com/vcristiani/galaxy-chop/blob/master/AGENTS.md)
+file with everything a coding agent needs to work on GalaxyChop: the layout of
+the code, the commands to test it, the conventions that CI enforces, and
+pointers to the local documentation in `docs/source/`. `CLAUDE.md` only
+imports it for Claude Code, so there is a single source of truth. If you use
+another agent, point it to `AGENTS.md`.
+
 ## 💻 Command Line
 
 Installing GalaxyChop also installs the `gchop` command:

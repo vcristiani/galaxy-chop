@@ -1,6 +1,8 @@
 include LICENSE.txt
 include README.md
 include CHANGELOG.md
+include AGENTS.md
+include CLAUDE.md
 include pyproject.toml
 
 recursive-include galaxychop *.py

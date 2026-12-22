@@ -95,7 +95,9 @@ master_doc = "index"
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ["_build", "**.ipynb_checkpoints"]
+# ``_dynamic`` holds generated files (git-ignored) that are not part of the
+# documentation, so Sphinx must not complain about them.
+exclude_patterns = ["_build", "**.ipynb_checkpoints", "_dynamic"]
 
 
 # -- Options for HTML output -------------------------------------------------
