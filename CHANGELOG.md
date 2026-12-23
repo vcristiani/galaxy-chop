@@ -3,16 +3,12 @@
 
 <!-- BODY -->
 
-## Version 1.0rc3 (2026-12-23)
+## Version 1.0 (2026-12-23)
 
-First release candidate of 1.0. Please report any problem in the
-[issue tracker](https://github.com/vcristiani/galaxy-chop/issues): the final
-1.0 will follow once the candidate is validated.
-
-Note: `1.0rc1` and `1.0rc2` were never published to PyPI, because the
-automated upload failed to authenticate. `1.0rc3` has the same library
-code as `1.0rc1`; only the version number, the README and the publishing
-workflow changed.
+First stable release of GalaxyChop. It is the code of the `1.0rc3` release
+candidate, which was validated by installing it from PyPI on Python 3.13 and
+running the test suite against it. (`1.0rc1` and `1.0rc2` were never
+published to PyPI because the automated upload failed to authenticate.)
 
 - Every implemented method is a-priori stable; for future changes, a deprecation strategy will be implemented.
 
